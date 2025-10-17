@@ -2,6 +2,28 @@ import { Outlet, Link } from "react-router-dom";
 import { getAvatarUrl } from "../utils/avatar";
 import { useEffect, useState } from "react";
 import { getPosts } from "../api/api";
+import { useAuth } from "../contexts/AuthContext";
+
+function UserProfile() {
+  const { user, logout } = useAuth();
+  const id = user?.id ?? "anon";
+  return (
+    <>
+      <img className="avatar" src={getAvatarUrl(id, 128)} alt="avatar" />
+      <div>
+        <div className="username">{user ? user.name : "Convidado"}</div>
+        <div className="muted">{user ? `@${String(user.name).split(" ")[0].toLowerCase()}` : "@seuusuario"}</div>
+        <div style={{ marginTop: 8 }}>
+          {user ? (
+            <button onClick={() => logout()} style={{ fontSize: 12 }}>Sair</button>
+          ) : (
+            <Link to="/login"><button style={{ fontSize: 12 }}>Entrar</button></Link>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
 
 type TrendingPost = { id: number; title: string };
 
@@ -72,13 +94,9 @@ export default function MainLayout() {
 
       <div className="app-container">
         <aside className="sidebar">
-          <div className="profile">
-            <img className="avatar" src={getAvatarUrl('usuario', 128)} alt="avatar" />
-            <div>
-              <div className="username">Usuário</div>
-              <div className="muted">@seuusuario</div>
+            <div className="profile">
+              <UserProfile />
             </div>
-          </div>
           <nav>
             <ul style={{ listStyle: "none", padding: 0 }}>
               <li><Link to="/">Início</Link></li>

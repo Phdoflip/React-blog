@@ -23,7 +23,17 @@ export default function PostCard({ post, author, onEdit, onDelete, onTranslate }
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
               {post.isLocal && <span className="badge-local">Local</span>}
               {onEdit && <button onClick={() => onEdit(post)} style={{ fontSize: 12 }}>Editar</button>}
-              {onDelete && <button onClick={() => onDelete(post.id)} style={{ fontSize: 12, color: "#b91c1c" }}>Excluir</button>}
+              {onDelete && (
+                <button
+                  onClick={() => {
+                    const ok = window.confirm("Tem certeza que deseja excluir este post? Esta ação não pode ser desfeita.");
+                    if (ok) onDelete(post.id);
+                  }}
+                  style={{ fontSize: 12, color: "#b91c1c" }}
+                >
+                  Excluir
+                </button>
+              )}
               {onTranslate && <button onClick={() => onTranslate(post)} style={{ fontSize: 12 }}>Traduzir</button>}
             </div>
           </div>
